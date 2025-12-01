@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rally your crew, track weather, and hit the next beach cleanup with our dope map app!">
+    <meta name="theme-color" content="#0066CC">
+    <title>ShoreSquad - Beach Cleanup Made Social</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%230066CC'/><text x='50' y='60' font-size='50' font-weight='bold' fill='white' text-anchor='middle'>🌊</text></svg>">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" role="banner">
+        <nav class="navbar">
+            <div class="logo-container">
+                <span class="logo-emoji">🌊</span>
+                <span class="logo-text">ShoreSquad</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#map" class="nav-link">Map</a></li>
+                <li><a href="#weather" class="nav-link">Weather</a></li>
+                <li><a href="#crew" class="nav-link">My Crew</a></li>
+                <li><a href="#impact" class="nav-link">Impact</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero" id="hero" aria-labelledby="hero-heading">
+            <div class="hero-content">
+                <h1 id="hero-heading">Rally Your Crew<br>Clean Our Beaches</h1>
+                <p class="tagline">Track weather, find cleanups, and make ocean action social.</p>
+                <button class="btn btn-primary" id="joinBtn" aria-label="Join a beach cleanup event">
+                    Join a Cleanup
+                </button>
+            </div>
+            <div class="hero-graphic">
+                <div class="wave wave-1"></div>
+                <div class="wave wave-2"></div>
+                <div class="wave wave-3"></div>
+            </div>
+        </section>
+
+        <!-- Weather Widget Section -->
+        <section id="weather" class="section weather-section" aria-labelledby="weather-heading">
+            <div class="container">
+                <h2 id="weather-heading">Current Weather</h2>
+                <div class="weather-widget" id="weatherWidget" aria-live="polite" aria-label="Current weather conditions">
+                    <div class="weather-loading">
+                        <span class="spinner"></span>
+                        <p>Loading weather...</p>
+                    </div>
+                </div>
+                <p class="section-subtitle">Powered by weather data to plan your perfect cleanup day</p>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="map" class="section map-section" aria-labelledby="map-heading">
+            <div class="container">
+                <h2 id="map-heading">Beaches Near You</h2>
+                <div class="map-container" id="mapContainer" role="region" aria-label="Interactive map showing beach cleanup locations">
+                    <div class="map-placeholder">
+                        <p>🗺️ Map will appear here</p>
+                        <p class="small-text">Enable location services for nearby beaches</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crew Section -->
+        <section id="crew" class="section crew-section" aria-labelledby="crew-heading">
+            <div class="container">
+                <h2 id="crew-heading">My Crew</h2>
+                <div class="crew-controls">
+                    <input 
+                        type="text" 
+                        id="crewNameInput" 
+                        placeholder="Enter crew member name" 
+                        aria-label="Add crew member by name"
+                        class="input-field"
+                    >
+                    <button class="btn btn-secondary" id="addCrewBtn" aria-label="Add crew member">
+                        + Add Member
+                    </button>
+                </div>
+                <div class="crew-list" id="crewList" role="list" aria-label="List of crew members">
+                    <div class="empty-state">
+                        <p>👥 No crew members yet. Start by adding friends!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact" class="section impact-section" aria-labelledby="impact-heading">
+            <div class="container">
+                <h2 id="impact-heading">Our Impact</h2>
+                <div class="impact-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCleanups" aria-label="Total cleanups completed">0</div>
+                        <div class="stat-label">Cleanups</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalParticipants" aria-label="Total participants joined">0</div>
+                        <div class="stat-label">Participants</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalTrash" aria-label="Total trash collected in pounds">0</div>
+                        <div class="stat-label">Lbs Cleaned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalBeaches" aria-label="Total beaches cleaned">0</div>
+                        <div class="stat-label">Beaches</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section" aria-labelledby="about-heading">
+            <div class="container">
+                <h2 id="about-heading">About ShoreSquad</h2>
+                <p>
+                    ShoreSquad makes beach cleanup fun, social, and accessible. We're rallying young people to take action 
+                    for our oceans using maps, real-time weather, and a community-driven platform.
+                </p>
+                <p>
+                    Every cleanup matters. Every crew member counts. Join the movement and be part of something bigger 
+                    than yourself.
+                </p>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <span class="feature-icon">📍</span>
+                        <h3>Find Cleanups</h3>
+                        <p>Locate beach cleanups near you instantly</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌤️</span>
+                        <h3>Check Weather</h3>
+                        <p>Plan the perfect cleanup day</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">👥</span>
+                        <h3>Build Community</h3>
+                        <p>Rally your crew and track achievements</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🏆</span>
+                        <h3>Make Impact</h3>
+                        <p>See your environmental contribution grow</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2025 ShoreSquad. Rallying crews to clean our beaches. 🌊</p>
+            <p class="footer-links">
+                <a href="#" aria-label="Contact us">Contact</a> | 
+                <a href="#" aria-label="Privacy policy">Privacy</a> | 
+                <a href="#" aria-label="Terms of service">Terms</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" role="region" aria-label="Notifications" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
